@@ -14,7 +14,9 @@ func _ready() -> void:
 	add_child(_timer)
 
 func _fire() -> void:
+	var player = get_parent()
+	var direction = player.aim_direction
 	var pellet = Pellet.new()
 	get_tree().current_scene.add_child(pellet)
-	pellet.global_position = global_position
-	pellet.init(-global_transform.basis.z)
+	pellet.global_position = player.global_position + direction
+	pellet.init(direction)

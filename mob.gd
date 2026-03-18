@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 # Movement speed in meters per second.
-@export var speed = 10.0
+@export var speed = 3.0
 
 var player: CharacterBody3D
 

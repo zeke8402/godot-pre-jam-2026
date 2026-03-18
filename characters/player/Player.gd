@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var SPEED = 25.0
+@export var SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
@@ -10,6 +10,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var anim_player = $KennyModel/AnimationPlayer
 
 var current_animation = 'idle'
+var aim_direction := Vector3.FORWARD
 
 func _physics_process(delta):
 	# Add the gravity.
@@ -51,17 +52,18 @@ func handle_rotation(delta):
 	if aim_input.length_squared() > 0:
 		var aim_angle = atan2(aim_input.x, aim_input.y)
 		rotation_degrees.y = rad_to_deg(aim_angle)
+		aim_direction = -global_transform.basis.z
 		return
 
 # 2️⃣ If no aim, but moving → gradual rotate toward movement direction
 	if move_input.length_squared() > 0:
 		var move_dir_3d = Vector3(move_input.x, 0, move_input.y).normalized()
-	
-		# Convert movement direction into a proper 3D facing basis
 		var target_basis = Basis().looking_at(move_dir_3d, Vector3.UP)
-	
-		# Smoothly rotate toward it
 		transform.basis = transform.basis.slerp(target_basis, 8.0 * delta)
+		aim_direction = -global_transform.basis.z
+
+
+
 		
 		
 func play_animation(name):

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://ch1a3antswkyt"]
 
-[ext_resource type="Script" uid="uid://dqoeqt1g34eun" path="res://player.gd" id="1_svk6u"]
+[ext_resource type="Script" uid="uid://dqoeqt1g34eun" path="res://characters/player/Player.gd" id="1_svk6u"]
 [ext_resource type="PackedScene" uid="uid://bfyi0cjugc382" path="res://new-kenney.glb" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://bgy5bpir2fbmf" path="res://characters/player/Weapon.gd" id="3_exd8k"]
 
 [sub_resource type="Shader" id="Shader_whfa5"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.2.2.stable's StandardMaterial3D.
@@ -80,3 +81,6 @@ shape = SubResource("CapsuleShape3D_wsqg1")
 
 [node name="KennyModel" parent="." unique_id=29210567 instance=ExtResource("2_onrkg")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -2, 0)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=493018115]
+script = ExtResource("3_exd8k")

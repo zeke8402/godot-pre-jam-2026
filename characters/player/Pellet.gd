@@ -4,7 +4,7 @@ extends Area3D
 
 var speed := 20.0
 var direction := Vector3.ZERO
-var distance_limit := 30.0
+var distance_limit := 3000.0
 var damage := 1
 
 var _distance_traveled := 0.0
@@ -16,6 +16,11 @@ func _ready() -> void:
 	sphere.radius = 0.15
 	sphere.height = 0.3
 	mesh_instance.mesh = sphere
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color.BLACK
+	mesh_instance.mesh = sphere
+	mesh_instance.material_override = material
+	
 	add_child(mesh_instance)
 
 	# Collision
@@ -25,14 +30,18 @@ func _ready() -> void:
 	collision.shape = shape
 	add_child(collision)
 	
+	
+	
 	# Signal
 	body_entered.connect(_on_body_entered)
 
 func init(dir: Vector3) -> void:
+	print('instantiating')
 	direction = dir.normalized()
 
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	var step = direction * speed * delta
+	print("delta: ", delta, " speed: ", speed)
 	global_position += step
 	_distance_traveled += step.length()
 	if _distance_traveled >= distance_limit:
