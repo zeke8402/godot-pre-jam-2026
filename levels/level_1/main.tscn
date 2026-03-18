@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dpcn3gig3gm0s"]
 
-[ext_resource type="PackedScene" uid="uid://ch1a3antswkyt" path="res://player.tscn" id="1_fngxu"]
+[ext_resource type="PackedScene" uid="uid://ch1a3antswkyt" path="res://characters/player/player.tscn" id="1_fngxu"]
 [ext_resource type="Script" uid="uid://cxcsquu50gg3p" path="res://mob_spawner.gd" id="1_lquwl"]
-[ext_resource type="Script" uid="uid://7ltpussi4kva" path="res://LeftStickDebug.gd" id="2_xkdix"]
-[ext_resource type="Script" uid="uid://d2dpq0e20gvns" path="res://RightStickDebug.gd" id="3_pm4mi"]
+[ext_resource type="Script" uid="uid://d2dpq0e20gvns" path="res://characters/player/control/RightStickDebug.gd" id="3_pm4mi"]
 [ext_resource type="PackedScene" uid="uid://8xxc2rvb38vq" path="res://mob.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://bgy5bpir2fbmf" path="res://characters/player/Weapon.gd" id="4_srqc6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qh7yj"]
 size = Vector3(60, 2, 60)
@@ -58,13 +58,14 @@ shadow_enabled = true
 
 [node name="Player" parent="." unique_id=901472882 instance=ExtResource("1_fngxu")]
 transform = Transform3D(-0.984118, 0, -0.177514, 0, 1, 0, 0.177514, 0, -0.984118, 0, 2.34236, 0)
-SPEED = 8.0
 
 [node name="LeftStickDebug" type="MeshInstance3D" parent="Player" unique_id=1534240645]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 visible = false
 mesh = SubResource("CylinderMesh_6roqc")
-script = ExtResource("2_xkdix")
+script = ExtResource("4_srqc6")
+fire_rate = null
+damage = null
 
 [node name="RightStickDebug" type="MeshInstance3D" parent="Player" unique_id=424143]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
